@@ -1,42 +1,192 @@
-<!DOCTYPE html> 
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <TItle>Dashoard - Smart Control</TItle>
-<head>
-<body>  
-    <h1>painel principal<h1>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Control - Dashboard</title>
+    <link rel="stylesheet" href="CSS/dashboard.css">
+</head>
 
-   <header>
-    <img src="assets/images/logo smart control.png" alt=""> 
-    <h2>relatorio de acessos recentes</h2>
-    <table border="1" >
-        <thead>
-            <tr>
-                <th>nome</th>
-                <th>data</th>
-                <th>hora</th>
-                <th>status</th>
-             <tr>
-             <thead>
+<body>
+
+    <div class="pagina-completa">
+
+       
+        <aside class="menu-lateral" id="menuLateral">
+            <a><img src="assets/images/logo smart control.png" id="planetao" alt="logo"></a>
+            <div class="logo-area">
+                <h2>Smart Control</h2>
+            </div>
+
+            <nav class="menu-navegacao">
+                <ul>
+                    <li><a href="#" class="menu-item ativo">Dashboard</a></li>
+                    <li><a href="#" class="menu-item">Produção</a></li>
+                    <li><a href="#" class="menu-item">Máquinas</a></li>
+                    <li><a href="#" class="menu-item">Equipe</a></li>
+                    <li><a href="#" class="menu-item">Relatórios</a></li>
+                    <li><a href="#" class="menu-item">Manutenção</a></li>
+                    <li><a href="#" class="menu-item">Configurações</a></li>
+                </ul>
+            </nav>
+
+            <div class="menu-usuario">
+                <div class="usuario-info">
+                    <strong>messi souza</strong>
+                    <span>messi@gmail.com</span>
+                </div>
+            </div>
+        </aside>
+
         
-        <tbody>
-            <tr>
-                <td>melissa</td>
-                <td>04/12/2026</td>
-                <td>16:45</td>
-                <td>Concluído</td>
-            </tr>
-            <tr>
-                <td>maria</td>
-                <td>05/12/2026</td>
-                <td>13:15</td>
-                <td>Concluído</td>
-            </tr>
-            <tr>
-                <td>marina</td>
-                <td>08/11/2026</td>
-                <td>13:15</td>
-                <td>Falha</td>
-            </tr>
-        </tbody>
+        <main class="conteudo-principal">
+            
+            
+            <header class="top-bar">
+                <button id="btnToggleMenu" class="btn-hamburguer" aria-label="Menu Mobile">☰</button>
+                
+                <div class="area-busca">
+                    <input type="text" id="campoBusca" placeholder="Filtrar relatórios..." autocomplete="off">
+                </div>
+
+                
+            </header>
+            <button id="temaBtn">🌙Dark Mode</button>
+            <he id="mensagem-boas-vindas"></he>
+
+            <div class="dashboard-container">
+
+                
+                <h2 class="boas-vindas" style="margin-bottom: 20px; font-size: 1.2rem;"></h2>
+
+               
+                <div class="cards-grid">
+                    <div class="card blue">
+                        <div class="card-icon">📫</div>
+                        <div>
+                            <div class="card-number">443</div>
+                            <div class="card-label">unidades</div>
+                        </div>
+                    </div>
+                    <div class="card green">
+                        <div class="card-icon">⚙</div>
+                        <div>
+                            <div class="card-number">25</div>
+                            <div class="card-label">peças</div>
+                        </div>
+                    </div>
+                    <div class="card purple">
+                        <div class="card-icon">👥</div>
+                        <div>
+                            <div class="card-number">20</div>
+                            <div class="card-label">ativos</div>
+                        </div>
+                    </div>
+                    <div class="card orange">
+                        <div class="card-icon">🚨</div>
+                        <div>
+                            <div class="card-number">5</div>
+                            <div class="card-label">pendentes</div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="graficos-lado-a-lado">
+                    <div class="grafico-card">
+                        <h3 class="grafico-titulo">Produção - Últimos 10 dias</h3>
+                        <div class="grafico-linha-area">
+                            <div class="barra-dia" style="height: 200px;"><span class="label-dia">Seg</span></div>
+                            <div class="barra-dia" style="height: 240px;"><span class="label-dia">Ter</span></div>
+                            <div class="barra-dia" style="height: 220px;"><span class="label-dia">Qua</span></div>
+                            <div class="barra-dia" style="height: 260px;"><span class="label-dia">Qui</span></div>
+                            <div class="barra-dia" style="height: 180px;"><span class="label-dia">Sex</span></div>
+                            <div class="barra-dia" style="height: 280px;"><span class="label-dia">Sáb</span></div>
+                            <div class="barra-dia" style="height: 300px;"><span class="label-dia">Dom</span></div>
+                        </div>
+                    </div>
+
+                    <div class="grafico-card">
+                        <h3 class="grafico-titulo">Produção por Máquina</h3>
+                        <div class="grafico-rosca-conteudo">
+                            <div class="circulo">
+                                <div class="circulo-interno"></div>
+                            </div>
+                            <div class="legenda">
+                                <div class="legenda-item"><span class="legenda-cor" style="background:#3b82f6"></span> Máquina 01 - 35%</div>
+                                <div class="legenda-item"><span class="legenda-cor" style="background:#16a34a"></span> Máquina 02 - 25%</div>
+                                <div class="legenda-item"><span class="legenda-cor" style="background:#9333ea"></span> Máquina 03 - 20%</div>
+                                <div class="legenda-item"><span class="legenda-cor" style="background:#f97316"></span> Máquina 04 - 15%</div>
+                                <div class="legenda-item"><span class="legenda-cor" style="background:#e2e8f0"></span> Outros - 5%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="tabela-card">
+                    <h3 class="tabela-titulo">Últimos Relatórios</h3>
+                    <table id="tabelaRelatorios">
+                        <thead>
+                            <tr>
+                                <th>Relatórios</th>
+                                <th>Tipos</th>
+                                <th>Datas</th>
+                                <th>Responsável</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Produção Diária</td>
+                                <td>Produção</td>
+                                <td>28/06/2026</td>
+                                <td>urso</td>
+                                <td>🔍</td>
+                            </tr>
+                            <tr>
+                                <td>Manutenção Preventiva</td>
+                                <td>Manutenção</td>
+                                <td>30/06/2026</td>
+                                <td>gebe</td>
+                                <td>🔍</td>
+                            </tr>
+                            <tr>
+                                <td>Controle de Qualidade</td>
+                                <td>Qualidade</td>
+                                <td>02/07/2026</td>
+                                <td>bernardo</td>
+                                <td>🔍</td>
+                            </tr>
+                            <tr>
+                                <td>Relatório de Estoque</td>
+                                <td>Estoque</td>
+                                <td>17/07/2026</td>
+                                <td>Sandrao</td>
+                                <td>🔍</td>
+                            </tr>
+                            <tr>
+                                <td>Performance de Máquinas</td>
+                                <td>Produção</td>
+                                <td>19/07/2026</td>
+                                <td>pedrao</td>
+                                <td>🔍</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <footer>
+        <div style="display: flex; justify-content: center; margin-top:20px;">
+            <iframe src="https://www.google.com/maps/embed?pb=!4v1786477426459!6m8!1m7!1sgedN8f6RM86BTx-lXic9-Q!2m2!1d-21.75258178100383!2d-43.3515142476844!3f18.675540356691428!4f-22.215367478307485!5f0.7820865974627469" width="600" height="450" style="border: 0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+    </footer>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>
