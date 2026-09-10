@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Perfil - Smart Control</title>
+<link rel="stylesheet" href="CSS/usuario.css">
+</head>
+<body>
+
+<div class="pagina">
+
+<!-- Cabeçalho -->
+<header class="topo">
+<h1 class="titulo-pagina">Meu Perfil</h1>
+<span class="data-hoje" id="dataHoje"></span>
+</header>
+
+<div class="conteudo">
+
+<!-- Cartão principal do perfil -->
+<section class="cartao-perfil">
+<div class="capa"></div>
+
+<div class="info-principal">
+<div class="avatar-grande">MS</div>
+
+<div class="dados-topo">
+<h2 class="nome" id="nomeExibido">Messi Souza</h2>
+<p class="cargo" id="cargoExibido">Administrador · Smart Control</p>
+</div>
+
+<button class="btn-trocar-foto">Trocar foto</button>
+</div>
+
+<div class="estatisticas">
+<div class="estat">
+<span class="estat-numero">20</span>
+<span class="estat-label">Ativos</span>
+</div>
+<div class="estat">
+<span class="estat-numero">443</span>
+<span class="estat-label">Unidades</span>
+</div>
+<div class="estat">
+<span class="estat-numero">5</span>
+<span class="estat-label">Pendentes</span>
+</div>
+</div>
+</section>
+
+<!-- Formulário de dados -->
+<section class="cartao-form">
+<h3 class="titulo-secao">Informações pessoais</h3>
+
+<form id="formPerfil">
+<div class="linha-campos">
+<div class="campo">
+<label for="nome">Nome completo</label>
+<input type="text" id="nome" value="Messi Souza">
+</div>
+<div class="campo">
+<label for="cargo">Cargo</label>
+<input type="text" id="cargo" value="Administrador">
+</div>
+</div>
+
+<div class="linha-campos">
+<div class="campo">
+<label for="email">E-mail</label>
+<input type="email" id="email" value="messi@gmail.com">
+</div>
+<div class="campo">
+<label for="telefone">Telefone</label>
+<input type="tel" id="telefone" placeholder="(00) 00000-0000">
+</div>
+</div>
+
+<div class="linha-campos">
+<div class="campo campo-full">
+<label for="setor">Setor</label>
+<select id="setor">
+<option>Produção</option>
+<option>Manutenção</option>
+<option>Qualidade</option>
+<option>Estoque</option>
+<option selected>Administração</option>
+</select>
+</div>
+</div>
+
+<div class="acoes-form">
+<button type="button" class="btn-secundario" id="btnCancelar">Cancelar</button>
+<button type="submit" class="btn-primario">Salvar alterações</button>
+</div>
+</form>
+</section>
+
+<!-- Segurança -->
+<section class="cartao-form">
+<h3 class="titulo-secao">Segurança</h3>
+
+<form id="formSenha">
+<div class="linha-campos">
+<div class="campo">
+<label for="senhaAtual">Senha atual</label>
+<input type="password" id="senhaAtual" placeholder="••••••••">
+</div>
+<div class="campo">
+<label for="senhaNova">Nova senha</label>
+<input type="password" id="senhaNova" placeholder="••••••••">
+</div>
+</div>
+
+<div class="acoes-form">
+<button type="submit" class="btn-primario">Atualizar senha</button>
+</div>
+</form>
+</section>
+
+</div>
+</div>
+
+<div class="toast" id="toast">Alterações salvas com sucesso!</div>
+
+<script src="main.js" defer></script>
+<script>
+// Data de hoje no cabeçalho
+const dataEl = document.getElementById('dataHoje');
+const hoje = new Date();
+dataEl.textContent = hoje.toLocaleDateString('pt-BR', {
+weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric'
+});
+
+// Avatar com iniciais dinâmicas
+const inputNome = document.getElementById('nome');
+const avatar = document.querySelector('.avatar-grande');
+const nomeExibido = document.getElementById('nomeExibido');
+const cargoExibido = document.getElementById('cargoExibido');
+const inputCargo = document.getElementById('cargo');
+
+function iniciais(nome){
+return nome.trim().split(/\s+/).slice(0,2).map(p => p[0]).join('').toUpperCase();
+}
+
+function mostrarToast(mensagem){
+const toast = document.getElementById('toast');
+toast.textContent = mensagem;
+toast.classList.add('mostrar');
+setTimeout(() => toast.classList.remove('mostrar'), 2500);
+}
+
+document.getElementById('formPerfil').addEventListener('submit', (e) => {
+e.preventDefault();
+nomeExibido.textContent = inputNome.value || 'Sem nome';
+cargoExibido.textContent = `${inputCargo.value || 'Cargo'} · Smart Control`;
+avatar.textContent = iniciais(inputNome.value || 'MS');
+mostrarToast('Alterações salvas com sucesso!');
+});
+
+document.getElementById('btnCancelar').addEventListener('click', () => {
+document.getElementById('formPerfil').reset();
+});
+
+document.getElementById('formSenha').addEventListener('submit', (e) => {
+e.preventDefault();
+e.target.reset();
+mostrarToast('Senha atualizada com sucesso!');
+});
+</script>
+
+</body>
+</html>
